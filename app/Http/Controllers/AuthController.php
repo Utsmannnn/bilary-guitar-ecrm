@@ -33,14 +33,14 @@ class AuthController extends Controller
         ]);
 
         $referredBy = null;
-        if (!empty($validated['referral_code_input'])) {
+        if (! empty($validated['referral_code_input'])) {
             $refUser = User::where('referral_code', strtoupper(trim($validated['referral_code_input'])))->first();
             $referredBy = $refUser?->id;
         }
 
         $user = DB::transaction(function () use ($validated, $referredBy, $loyalty) {
             do {
-                $refCode = 'BG' . strtoupper(Str::random(6));
+                $refCode = 'BG'.strtoupper(Str::random(6));
             } while (User::where('referral_code', $refCode)->exists());
 
             $newUser = User::create([
@@ -56,6 +56,7 @@ class AuthController extends Controller
             ]);
 
             $loyalty->awardRegistrationBonus($newUser);
+
             return $newUser;
         });
 
@@ -67,7 +68,7 @@ class AuthController extends Controller
             $user
         );
 
-        return redirect()->route('login')->with('success', 'Registrasi berhasil! Anda memperoleh +5 poin awal. Silakan login.');
+        return redirect()->route('login')->with('success', 'Registrasi berhasil. Silakan login.');
     }
 
     public function showLogin()
@@ -82,7 +83,7 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (!Auth::attempt(['email' => strtolower($credentials['email']), 'password' => $credentials['password']], $request->boolean('remember'))) {
+        if (! Auth::attempt(['email' => strtolower($credentials['email']), 'password' => $credentials['password']], $request->boolean('remember'))) {
             return back()->withErrors([
                 'email' => 'Email atau kata sandi tidak sesuai.',
             ])->onlyInput('email');

@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Profil & Riwayat Pembelian — Bilary Guitar')
+@section('body-class', 'profile-page')
 
 @section('content')
 <div class="grid grid-4" style="margin-bottom:1.5rem;">

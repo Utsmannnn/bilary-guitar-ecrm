@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Keranjang Belanja — Bilary Guitar')
+@section('body-class', 'cart-page')
 
 @section('content')
 <h2 class="section-title">Keranjang Belanja</h2>

@@ -1,5 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'Kelola Voucher — Bilary Guitar')
+@section('body-class', 'admin-vouchers-page')
 
 @section('content')
 <h2 class="section-title">Kelola Voucher &amp; Promo Personal</h2>

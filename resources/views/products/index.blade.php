@@ -1,13 +1,18 @@
 @extends('layouts.app')
 @section('title', 'Katalog Produk — Bilary Guitar')
+@section('body-class', 'catalog-page')
 
 @section('content')
-<div class="section-title">
-    <span>Katalog Gitar, Aksesori &amp; Layanan</span>
+<div class="section-title catalog-heading">
+    <div>
+        <p class="catalog-kicker">BILARY GUITAR · KATALOG</p>
+        <h1>Karya lokal, siap dimainkan.</h1>
+        <p class="muted">Gitar, aksesori, dan layanan dari mitra pengrajin Bilary.</p>
+    </div>
     <a href="{{ route('orders.custom') }}" class="btn btn-sm btn-primary">Ajukan Gitar Custom / PO</a>
 </div>
 
-<form method="GET" action="{{ route('products.index') }}" class="card" style="margin-bottom:1.25rem;">
+<form method="GET" action="{{ route('products.index') }}" class="card catalog-filter" aria-label="Filter katalog">
     <div class="grid grid-4" style="align-items:end;">
         <div class="form-group" style="margin:0;">
             <label for="q">Cari Produk / Kayu</label>
@@ -39,9 +44,12 @@
 
 <div class="grid grid-3">
     @forelse($products as $p)
-        <div class="card">
+        <article class="card catalog-product-card">
             @if($p->photo_url)
-                <img src="{{ $p->photo_url }}" alt="{{ $p->name }}" class="thumb">
+                <img src="{{ $p->photo_url }}" alt="{{ str_starts_with((string) $p->description, '[Ilustrasi katalog') ? 'Ilustrasi katalog untuk '.$p->name.', bukan foto resmi' : $p->name }}" class="thumb">
+                @if(str_starts_with((string) $p->description, '[Ilustrasi katalog'))
+                    <p class="catalog-demo-photo" role="note">Ilustrasi katalog khusus produk ini — bukan foto resmi.</p>
+                @endif
             @else
                 <div class="thumb">{{ $p->name }}</div>
             @endif
@@ -57,14 +65,17 @@
                 <p class="muted" style="margin:.2rem 0;">{{ $p->wood_spec }}</p>
             @endif
             <div class="price">Rp{{ number_format($p->price, 0, ',', '.') }}</div>
+            @if(str_contains((string) $p->description, 'Harga awal simulasi'))
+                <p class="catalog-demo-price" role="note">Harga simulasi · konfirmasi ke admin</p>
+            @endif
             <p class="muted">Stok: {{ $p->stock_status === 'po' ? 'Pre-Order' : $p->stock_qty . ' unit' }}</p>
-            <div style="display:flex; gap:.45rem; flex-wrap:wrap;">
+            <div class="catalog-card-actions">
                 <a href="{{ route('products.show', $p) }}" class="btn btn-sm btn-dark">Lihat Detail</a>
                 @if($p->isSafeSoundcheckUrl())
                     <a href="{{ $p->soundcheck_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-light">Audio Soundcheck</a>
                 @endif
             </div>
-        </div>
+        </article>
     @empty
         <div class="card"><p class="muted">Produk tidak ditemukan.</p></div>
     @endforelse

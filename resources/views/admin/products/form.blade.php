@@ -1,5 +1,6 @@
 @extends('layouts.admin')
 @section('title', ($product->exists ? 'Edit Produk' : 'Tambah Produk') . ' — Bilary Guitar')
+@section('body-class', 'admin-product-form-page')
 
 @section('content')
 <p><a href="{{ route('admin.products.index') }}">&larr; Kembali ke Daftar Produk</a></p>
@@ -38,6 +39,9 @@
             <div class="form-group">
                 <label for="price">Harga (Rp)</label>
                 <input type="number" id="price" name="price" min="0" value="{{ old('price', $product->price) }}" required>
+                @if(str_contains((string) $product->description, 'Harga awal simulasi'))
+                    <small class="catalog-demo-price" role="note">Harga ini ditandai simulasi; verifikasi sebelum ditampilkan sebagai harga resmi.</small>
+                @endif
             </div>
             <div class="form-group">
                 <label for="stock_qty">Jumlah Stok</label>

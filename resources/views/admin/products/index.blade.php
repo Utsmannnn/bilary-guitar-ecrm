@@ -1,5 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'Kelola Produk & Stok — Bilary Guitar')
+@section('body-class', 'admin-products-page')
 
 @section('content')
 <div class="section-title">
@@ -28,7 +29,12 @@
                         <div class="muted">{{ $p->wood_spec }}</div>
                     </td>
                     <td>{{ strtoupper($p->type) }} {{ $p->series_line ? '· ' . strtoupper($p->series_line) : '' }}</td>
-                    <td>Rp{{ number_format($p->price, 0, ',', '.') }}</td>
+                    <td>
+                        Rp{{ number_format($p->price, 0, ',', '.') }}
+                        @if(str_contains((string) $p->description, 'Harga awal simulasi'))
+                            <div class="catalog-demo-price" role="note">Harga simulasi</div>
+                        @endif
+                    </td>
                     <td><span class="badge badge-{{ $p->stock_status === 'ready_stock' ? 'ready' : $p->stock_status }}">{{ $p->stockLabel() }}</span> ({{ $p->stock_qty }})</td>
                     <td class="muted">{{ $p->artisan_source ?? '-' }}</td>
                     <td style="white-space:nowrap;">

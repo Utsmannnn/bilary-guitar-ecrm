@@ -6,33 +6,36 @@
     <title>@yield('title', 'Bilary Guitar — e-CRM Gitar Handmade Lokal')</title>
     <link rel="stylesheet" href="{{ asset('css/bilary.css') }}">
 </head>
-<body>
+<body class="@yield('body-class') {{ request()->routeIs('admin.*') ? 'admin-page' : 'storefront-page' }}">
 <header class="navbar">
     <div class="container nav-inner">
         <a href="{{ route('home') }}" class="brand">Bilary <span>Guitar</span></a>
-        <nav class="nav-links">
-            <a href="{{ route('home') }}">Beranda</a>
-            <a href="{{ route('products.index') }}">Katalog</a>
-            <a href="{{ route('testimonials.index') }}">Testimoni</a>
-            <a href="{{ route('chat.index') }}">Live Chat</a>
-            <a href="{{ route('orders.cart') }}">Keranjang ({{ array_sum(array_column(session('cart', []), 'qty')) }})</a>
+        <nav class="nav-links" id="site-navigation" aria-label="Navigasi utama">
+            <a href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
+            <a href="{{ route('products.index') }}" @if(request()->routeIs('products.*')) aria-current="page" @endif>Katalog</a>
+            <a href="{{ route('testimonials.index') }}" @if(request()->routeIs('testimonials.*')) aria-current="page" @endif>Testimoni</a>
+            <a href="{{ route('chat.index') }}" @if(request()->routeIs('chat.index')) aria-current="page" @endif>Live Chat</a>
+            <a href="{{ route('orders.cart') }}" @if(request()->routeIs('orders.cart')) aria-current="page" @endif>Keranjang ({{ array_sum(array_column(session('cart', []), 'qty')) }})</a>
             @auth
-                <a href="{{ route('orders.custom') }}">Custom</a>
-                <a href="{{ route('profile.index') }}">Riwayat</a>
-                <a href="{{ route('loyalty.index') }}">Poin ({{ auth()->user()->points_balance }})</a>
-                <a href="{{ route('complaints.index') }}">Pengaduan</a>
+                <a href="{{ route('orders.custom') }}" @if(request()->routeIs('orders.custom')) aria-current="page" @endif>Custom</a>
+                <a href="{{ route('profile.index') }}" @if(request()->routeIs('profile.*')) aria-current="page" @endif>Riwayat</a>
+                <a href="{{ route('loyalty.index') }}" @if(request()->routeIs('loyalty.*')) aria-current="page" @endif>Poin ({{ auth()->user()->points_balance }})</a>
+                <a href="{{ route('complaints.index') }}" @if(request()->routeIs('complaints.*')) aria-current="page" @endif>Pengaduan</a>
                 @if(auth()->user()->isAdminOrOwner())
-                    <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline">Panel Admin</a>
+                    <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif>Panel Admin</a>
                 @endif
                 <form action="{{ route('logout') }}" method="POST" class="nav-inline-form">
                     @csrf
                     <button type="submit" class="btn btn-sm btn-light">Keluar</button>
                 </form>
             @else
-                <a href="{{ route('login') }}" class="btn btn-sm btn-outline">Login</a>
-                <a href="{{ route('register') }}" class="btn btn-sm btn-primary">Daftar (+5 Poin)</a>
+                <a href="{{ route('login') }}" class="btn btn-sm btn-outline" @if(request()->routeIs('login')) aria-current="page" @endif>Login</a>
+                <a href="{{ route('register') }}" class="btn btn-sm btn-primary" @if(request()->routeIs('register')) aria-current="page" @endif>Daftar</a>
             @endauth
         </nav>
+        <button class="home-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
+            Menu <span aria-hidden="true">☰</span>
+        </button>
     </div>
 </header>
 
@@ -77,10 +80,56 @@
                 </p>
             </div>
         </div>
-        <div class="footer-bottom">
-            &copy; {{ date('Y') }} Bilary Guitar · Proyek e-CRM Catalyst Team (Kelas 12D, Sistem Informasi UMBY)
-        </div>
+        <div class="footer-bottom">&copy; {{ date('Y') }} Bilary Guitar. Semua hak dilindungi.</div>
     </div>
 </footer>
+
+<script>
+(() => {
+    const menuButton = document.querySelector('.home-menu-toggle');
+    const siteNavigation = document.querySelector('.nav-links');
+
+    if (!menuButton || !siteNavigation) {
+        return;
+    }
+
+    const closeMenu = () => {
+        menuButton.setAttribute('aria-expanded', 'false');
+        siteNavigation.classList.remove('is-open');
+    };
+
+    menuButton.addEventListener('click', () => {
+        const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+
+        menuButton.setAttribute('aria-expanded', String(!isExpanded));
+        siteNavigation.classList.toggle('is-open', !isExpanded);
+    });
+
+    siteNavigation.addEventListener('click', (event) => {
+        if (event.target.closest('a')) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!menuButton.contains(event.target) && !siteNavigation.contains(event.target)) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeMenu();
+            menuButton.focus();
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 1050) {
+            closeMenu();
+        }
+    });
+})();
+</script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'Tiket Pengaduan — Bilary Guitar')
+@section('body-class', 'admin-complaints-page')
 
 @section('content')
 <h2 class="section-title">Kelola Tiket Pengaduan Pelanggan</h2>

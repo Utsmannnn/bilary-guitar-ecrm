@@ -1,5 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'Kotak Live Chat — Bilary Guitar')
+@section('body-class', 'admin-chat-page')
 
 @section('content')
 <h2 class="section-title">Kotak Masuk Live Chat Pelanggan</h2>

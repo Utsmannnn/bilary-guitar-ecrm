@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Live Chat — Bilary Guitar')
+@section('body-class', 'chat-page')
 
 @section('content')
 <div class="card" style="max-width:720px; margin:0 auto;">

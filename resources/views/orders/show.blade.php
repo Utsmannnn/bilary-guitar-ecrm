@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Invoice ' . $order->order_code . ' — Bilary Guitar')
+@section('body-class', 'order-page')
 
 @section('content')
 <p><a href="{{ route('profile.index') }}">&larr; Kembali ke Riwayat Pembelian</a></p>
@@ -63,7 +64,7 @@
 
         @if($order->order_status === 'selesai' && !$order->testimonial && auth()->id() === $order->user_id)
             <hr style="margin:1.25rem 0; border:none; border-top:1px solid var(--border);">
-            <h3>Beri Ulasan (+5 Poin Setelah Moderasi)</h3>
+            <h3>Beri Ulasan</h3>
             <form action="{{ route('testimonials.store', $order) }}" method="POST">
                 @csrf
                 <div class="form-group">

@@ -1,10 +1,12 @@
 @extends('layouts.app')
 @section('title', 'Daftar Member — Bilary Guitar')
+@section('body-class', 'auth-page')
 
 @section('content')
-<div class="card" style="max-width:490px; margin:1.5rem auto;">
+<div class="card auth-card auth-card-wide">
+    <p class="home-eyebrow">MULAI CERITAMU</p>
     <h2>Daftar Member Baru</h2>
-    <p class="muted">Dapatkan <strong>+5 poin awal</strong>, tier <strong>Acoustic</strong> (gratis setup setiap pembelian gitar), dan akses voucher <strong>NEWMEMBER20</strong> (diskon 20%).</p>
+    <p class="muted">Nikmati tier <strong>Acoustic</strong> (gratis setup setiap pembelian gitar) dan akses voucher <strong>NEWMEMBER20</strong> (diskon 20%).</p>
 
     <form method="POST" action="{{ route('register.store') }}">
         @csrf
@@ -32,8 +34,8 @@
             <label for="referral_code_input">Kode Referral (opsional)</label>
             <input type="text" id="referral_code_input" name="referral_code_input" value="{{ old('referral_code_input') }}" placeholder="Contoh: BG123ABC">
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Daftar Sekarang</button>
+        <button type="submit" class="btn btn-primary auth-submit">Daftar Sekarang</button>
     </form>
-    <p class="muted" style="margin-top:.9rem; text-align:center;">Sudah punya akun? <a href="{{ route('login') }}">Login di sini</a></p>
+    <p class="muted auth-switch">Sudah punya akun? <a href="{{ route('login') }}">Login di sini</a></p>
 </div>
 @endsection

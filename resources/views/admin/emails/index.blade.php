@@ -1,5 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'Log Notifikasi Email — Bilary Guitar')
+@section('body-class', 'admin-emails-page')
 
 @section('content')
 <h2 class="section-title">Log Notifikasi Email Otomatis</h2>

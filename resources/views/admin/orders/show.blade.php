@@ -1,5 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'Proses Pesanan ' . $order->order_code)
+@section('body-class', 'admin-order-page')
 
 @section('content')
 <p><a href="{{ route('admin.orders.index') }}">&larr; Kembali ke Daftar Pesanan</a></p>

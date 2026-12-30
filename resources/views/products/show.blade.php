@@ -1,25 +1,33 @@
 @extends('layouts.app')
 @section('title', $product->name . ' — Bilary Guitar')
+@section('body-class', 'product-page')
 
 @section('content')
-<p><a href="{{ route('products.index') }}">&larr; Kembali ke Katalog</a></p>
+<p class="product-back-link"><a href="{{ route('products.index') }}">&larr; Kembali ke Katalog</a></p>
 
-<div class="grid grid-2" style="align-items:start;">
-    <div class="card">
+<div class="grid grid-2 product-detail-layout">
+    <div class="card product-gallery">
         @if($product->photo_url)
-            <img src="{{ $product->photo_url }}" alt="{{ $product->name }}" class="thumb" style="height:320px;">
+            <img src="{{ $product->photo_url }}" alt="{{ str_starts_with((string) $product->description, '[Ilustrasi katalog') ? 'Ilustrasi katalog untuk '.$product->name.', bukan foto resmi' : $product->name }}" class="thumb" style="height:320px;">
+            @if(str_starts_with((string) $product->description, '[Ilustrasi katalog'))
+                <p class="catalog-demo-photo" role="note">Ilustrasi katalog khusus produk ini — bukan foto resmi.</p>
+            @endif
         @else
             <div class="thumb" style="height:320px; font-size:1.3rem;">{{ $product->name }}</div>
         @endif
     </div>
 
-    <div class="card">
+    <div class="card product-detail-card">
         <span class="badge badge-{{ $product->stock_status === 'ready_stock' ? 'ready' : $product->stock_status }}">{{ $product->stockLabel() }}</span>
         @if($product->series_line)
             <span class="badge badge-tier-{{ $product->series_line === 'premium' ? 'maestro' : 'classic' }}">{{ strtoupper($product->series_line) }} LINE</span>
         @endif
-        <h2 style="margin:.5rem 0 .25rem;">{{ $product->name }}</h2>
-        <div class="price" style="font-size:1.5rem;">Rp{{ number_format($product->price, 0, ',', '.') }}</div>
+        <p class="product-detail-eyebrow">{{ strtoupper($product->type) }}{{ $product->series_line ? ' · ' . strtoupper($product->series_line) . ' LINE' : '' }}</p>
+        <h1 class="product-detail-title">{{ $product->name }}</h1>
+        <div class="price product-detail-price">Rp{{ number_format($product->price, 0, ',', '.') }}</div>
+        @if(str_contains((string) $product->description, 'Harga awal simulasi'))
+            <p class="catalog-demo-price" role="note">Harga simulasi · konfirmasi ke admin sebelum checkout.</p>
+        @endif
         <p>{{ $product->description }}</p>
         <ul class="muted">
             @if($product->wood_spec)<li><strong>Spesifikasi:</strong> {{ $product->wood_spec }}</li>@endif
@@ -52,6 +60,9 @@
             <div class="card">
                 <h3>{{ $b->name }}</h3>
                 <div class="price">Rp{{ number_format($b->price, 0, ',', '.') }}</div>
+                @if(str_contains((string) $b->description, 'Harga awal simulasi'))
+                    <p class="catalog-demo-price" role="note">Harga simulasi · konfirmasi ke admin.</p>
+                @endif
                 <p class="muted">{{ $b->description }}</p>
                 <form action="{{ route('orders.cart.add', $b) }}" method="POST">
                     @csrf
@@ -73,6 +84,9 @@
             <div class="card">
                 <h3>{{ $u->name }}</h3>
                 <div class="price">Rp{{ number_format($u->price, 0, ',', '.') }}</div>
+                @if(str_contains((string) $u->description, 'Harga awal simulasi'))
+                    <p class="catalog-demo-price" role="note">Harga simulasi · konfirmasi ke admin.</p>
+                @endif
                 <p class="muted">{{ $u->wood_spec ?? $u->description }}</p>
                 <a href="{{ route('products.show', $u) }}" class="btn btn-sm btn-light">Lihat Opsi Upgrade</a>
             </div>

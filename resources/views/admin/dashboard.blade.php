@@ -1,5 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'Dashboard CRM — Bilary Guitar')
+@section('body-class', 'admin-dashboard-page')
 
 @section('content')
 <h2 class="section-title">Dashboard CRM &amp; Laporan Analitik</h2>
@@ -26,33 +27,33 @@
 <div class="grid grid-2" style="margin-bottom:1.25rem;">
     <div class="card">
         <h3>Distribusi Membership Tier</h3>
-        <table>
+        <div class="table-wrap"><table>
             <thead><tr><th>Tier</th><th>Jumlah Member</th></tr></thead>
             <tbody>
                 <tr><td><span class="badge badge-tier-acoustic">ACOUSTIC</span> (&lt;500 poin)</td><td>{{ $tierDistribution['acoustic'] ?? 0 }}</td></tr>
                 <tr><td><span class="badge badge-tier-classic">CLASSIC</span> (500–999 poin)</td><td>{{ $tierDistribution['classic'] ?? 0 }}</td></tr>
                 <tr><td><span class="badge badge-tier-maestro">MAESTRO</span> (≥1.000 poin)</td><td>{{ $tierDistribution['maestro'] ?? 0 }}</td></tr>
             </tbody>
-        </table>
+        </table></div>
     </div>
 
     <div class="card">
         <h3>Rekap Keluhan per Kategori (Evaluasi QC Pengrajin)</h3>
-        <table>
+        <div class="table-wrap"><table>
             <thead><tr><th>Kategori</th><th>Jumlah Tiket</th></tr></thead>
             <tbody>
                 @foreach($categories as $key => $label)
                     <tr><td>{{ $label }}</td><td>{{ $complaintsByCategory[$key] ?? 0 }}</td></tr>
                 @endforeach
             </tbody>
-        </table>
+        </table></div>
     </div>
 </div>
 
 <div class="grid grid-2" style="margin-bottom:1.25rem;">
     <div class="card">
         <h3>Produk Terlaris</h3>
-        <table>
+        <div class="table-wrap"><table>
             <thead><tr><th>Produk</th><th>Qty Terjual</th></tr></thead>
             <tbody>
                 @forelse($topProducts as $tp)
@@ -61,12 +62,12 @@
                     <tr><td colspan="2" class="muted">Belum ada data penjualan.</td></tr>
                 @endforelse
             </tbody>
-        </table>
+        </table></div>
     </div>
 
     <div class="card">
         <h3>Peringatan Stok Menipis / PO</h3>
-        <table>
+        <div class="table-wrap"><table>
             <thead><tr><th>Produk</th><th>Stok</th><th>Status</th></tr></thead>
             <tbody>
                 @forelse($lowStockProducts as $lp)
@@ -79,7 +80,7 @@
                     <tr><td colspan="3" class="muted">Seluruh stok aman.</td></tr>
                 @endforelse
             </tbody>
-        </table>
+        </table></div>
     </div>
 </div>
 

@@ -58,6 +58,6 @@ class TestimonialController extends Controller
             'point_awarded' => false,
         ]);
 
-        return back()->with('success', 'Ulasan berhasil dikirim dan sedang menunggu moderasi Admin. Anda akan memperoleh +5 poin setelah ulasan disetujui.');
+        return back()->with('success', 'Ulasan berhasil dikirim dan sedang menunggu moderasi Admin.');
     }
 }

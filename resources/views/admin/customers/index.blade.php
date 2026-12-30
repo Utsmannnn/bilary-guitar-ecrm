@@ -1,5 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'Data Pelanggan & Zoho — Bilary Guitar')
+@section('body-class', 'admin-customers-page')
 
 @section('content')
 <div class="section-title">

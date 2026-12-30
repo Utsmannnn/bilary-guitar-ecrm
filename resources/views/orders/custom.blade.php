@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Pesan Gitar Custom — Bilary Guitar')
+@section('body-class', 'custom-order-page')
 
 @section('content')
 <div class="card" style="max-width:650px; margin:0 auto;">

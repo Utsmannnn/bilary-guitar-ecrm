@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Poin & Membership Tier — Bilary Guitar')
+@section('body-class', 'loyalty-page')
 
 @section('content')
 <div class="grid grid-2" style="margin-bottom:1.5rem;">
@@ -25,7 +26,7 @@
                 <li>{{ $b }}</li>
             @endforeach
         </ul>
-        <p class="muted">Aturan Poin: Daftar <strong>+5</strong> · Belanja tiap Rp50.000 <strong>+10</strong> (setelah Lunas &amp; Selesai) · Ulasan disetujui <strong>+5</strong>.</p>
+        <p class="muted">Poin belanja dicatat setelah pembayaran lunas dan pesanan selesai. Aktivitas lain yang memenuhi syarat dapat tercatat pada riwayat poin.</p>
     </div>
 </div>
 

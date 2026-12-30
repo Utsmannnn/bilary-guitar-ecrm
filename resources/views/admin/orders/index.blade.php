@@ -1,5 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'Verifikasi Pesanan — Bilary Guitar')
+@section('body-class', 'admin-orders-page')
 
 @section('content')
 <h2 class="section-title">Kelola &amp; Verifikasi Pesanan</h2>

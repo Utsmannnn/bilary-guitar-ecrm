@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Pengaduan & Tiket Keluhan — Bilary Guitar')
+@section('body-class', 'complaints-page')
 
 @section('content')
 <div class="grid grid-2" style="align-items:start;">

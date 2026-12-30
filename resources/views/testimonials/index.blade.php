@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Testimoni Pelanggan — Bilary Guitar')
+@section('body-class', 'testimonials-page')
 
 @section('content')
 <h2 class="section-title">
@@ -12,7 +13,7 @@
 @auth
     @if($reviewableOrders->isNotEmpty())
         <div class="card" style="margin-bottom:1.5rem;">
-            <h3>Kirim Ulasan Pesanan Selesai (+5 Poin Setelah Moderasi Admin)</h3>
+            <h3>Kirim Ulasan Pesanan Selesai</h3>
             @foreach($reviewableOrders as $ro)
                 <form action="{{ route('testimonials.store', $ro) }}" method="POST" style="border-top:1px solid var(--border); padding-top:.8rem; margin-top:.8rem;">
                     @csrf
